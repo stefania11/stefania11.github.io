@@ -36,6 +36,14 @@ traverse(ast, {
         if (call.node.callee.name === 'Wc' && target?.value === 'talks') {
           add('hero-arrow', target.start, target.end, '"recent-publications"');
         }
+        // The annual article is a standalone Pages directory, not an SPA route.
+        const props = call.node.arguments[1];
+        if (target?.value === 'div' && props?.properties?.some(
+          prop => prop.key?.name === 'className' && prop.value.value === 'flex flex-wrap gap-4 mt-8'
+        )) {
+          add('year-in-review', call.node.end, call.node.end,
+            ',d.jsxs("a",{href:"/26_review/",className:"mt-4 inline-flex items-center text-blue-600 hover:text-blue-800 font-medium",children:["2026 in review",d.jsx(Wr,{className:"ml-2 h-4 w-4","aria-hidden":true})]})');
+        }
       }});
     }
     if (p.node.id.name === 'zE') {
@@ -224,7 +232,7 @@ function SD2026Updates() {
     }
   }
 });
-if (found.size !== 20) throw Error('Missing targets '+ [...found]);
+if (found.size !== 21) throw Error('Missing targets '+ [...found]);
 let output=source;
 for (const e of edits.sort((a,b)=>b.start-a.start)) output=output.slice(0,e.start)+e.text+output.slice(e.end);
 parser.parse(output,{sourceType:'module'});

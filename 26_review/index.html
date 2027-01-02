@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="author" content="Stefania Druga">
+<meta name="description" content="What we built and learned in 2026 working on AI for science, world models, robotics and education.">
+<link rel="canonical" href="https://stefania11.github.io/26_review/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Stefania Druga">
+<meta property="og:title" content="2026 in review · Stefania Druga">
+<meta property="og:description" content="What we built and learned in 2026 working on AI for science, world models, robotics and education.">
+<meta property="og:url" content="https://stefania11.github.io/26_review/">
+<meta property="og:image" content="https://stefania11.github.io/26_review/assets/odense.jpg">
+<meta property="og:image:width" content="2000">
+<meta property="og:image:height" content="1334">
+<meta property="og:image:alt" content="Speaking to educators in the auditorium at TekForstå in Odense.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@Stefania_druga">
+<meta name="twitter:title" content="2026 in review · Stefania Druga">
+<meta name="twitter:description" content="What we built and learned in 2026 working on AI for science, world models, robotics and education.">
+<meta name="twitter:image" content="https://stefania11.github.io/26_review/assets/odense.jpg">
+<meta name="twitter:image:alt" content="Speaking to educators in the auditorium at TekForstå in Odense.">
+<title>2026 in review · Stefania Druga</title>
+<style>:root{--paper:#fff;--ink:#0c0a09;--text:#1f2937;--muted:#4b5563;--accent:#2563eb;--line:#e5e7eb;--warm:#db2777;--panel:#f9fafb;--mint:#c1f0db;--pink:#ffd6e0;--lilac:#e0d6ff;--measure:720px;--display:var(--system);--system:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji"}
+*{box-sizing:border-box}html{background:var(--paper);color:var(--ink);text-size-adjust:100%;scroll-padding-top:36px}
+body{margin:0;-webkit-font-smoothing:antialiased;font-family:var(--system);line-height:1.45}
+::selection{background:var(--lilac);color:var(--ink)}
+main{max-width:1176px;margin:0 auto;padding:0 44px 76px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.16em;text-decoration-color:#93b4fc;overflow-wrap:anywhere}
+a:hover{text-decoration-color:currentColor;color:#1e40af}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+header{display:flex;gap:12px;align-items:baseline;justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--line)}
+header a,header span{font-size:20px;font-weight:700;letter-spacing:normal;text-decoration:none;color:var(--ink)}
+header time,footer{font-size:14px;color:var(--muted)}
+.opener{display:grid;grid-template-columns:0.86fr 1.14fr;align-items:center;column-gap:clamp(28px,4.4vw,64px);padding:40px 0 42px;border-bottom:1px solid var(--line);margin:0 auto 50px}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.028em;line-height:1.12;text-wrap:balance;color:var(--ink)}
+h1{font-size:clamp(42px,5.85vw,72px);margin:0 0 22px}
+h2,h3,p{max-width:var(--measure);margin:0 auto}
+h2{font-size:clamp(32px,4vw,46px);margin-top:62px;margin-bottom:32px}
+article>h2:first-child{margin-top:0}
+article>h2:not(:first-child){border-top:1px solid var(--line);padding-top:36px}
+h3{font-size:clamp(25px,3vw,31px);margin-top:40px;margin-bottom:17px}
+p{font:clamp(17px,1.55vw,19px)/1.65 var(--display);letter-spacing:-.003em;margin-bottom:1.03em;color:var(--text);text-wrap:pretty;orphans:3;widows:3}
+.opening p{font-size:clamp(17px,1.60vw,20px);line-height:1.55}
+.opening p:last-child{margin-bottom:0}
+strong{font-weight:bold;color:var(--ink)}
+figure{margin:36px auto 40px;max-width:944px;break-inside:avoid}
+.opener figure{margin:0;max-width:none}
+.opener>*,.pair img,.framegrid>div{min-width:0}
+@media(pointer:coarse){.actions button,details summary{min-height:44px}}
+img{max-width:100%;height:auto;display:block;width:100%}
+figcaption,.sub{font:14px/1.48 var(--system);color:var(--muted);letter-spacing:0}
+figcaption{margin-top:11px;max-width:88ch}
+.pair{display:grid;gap:12px;align-items:start}
+.pair img{width:100%}
+.panel{background:var(--panel);max-width:888px;border-top:2px solid var(--accent);padding:25px 32px 21px}
+.panel figcaption{border-top:1px solid var(--line);padding-top:12px;margin-top:12px;max-width:none;font-size:13px}
+.figtop{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.figtop div:first-child{flex:1 1 350px}
+.figtitle{font:600 21px/1.2 var(--system);letter-spacing:-.023em;margin:0 0 6px}
+.sub{max-width:68ch;font-size:15px}
+.chart{margin:17px auto 0}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart svg.compact{display:none}
+.actions{display:flex;gap:2px;background:#f3f4f6;border:1px solid var(--line);border-radius:7px;padding:3px}
+button{font:570 14px/1.2 var(--system);cursor:pointer;min-height:34px;background:none;border:none;border-radius:4px;padding:7px 14px;color:var(--text);font-variant-numeric:tabular-nums}
+button[aria-pressed=true]{background:var(--accent);color:white}
+button[aria-pressed=false]:hover{background:#e5e7eb}
+.drops{max-width:946px}
+.framegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px auto 17px}
+.framegrid b{display:block;color:var(--ink);font-size:14px;letter-spacing:-.01em;font-weight:580;line-height:1.3;margin-bottom:7px}
+.framegrid img{aspect-ratio:1}
+.framegrid[hidden],.chart[hidden]{display:none}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+summary{cursor:pointer;color:var(--accent);font:500 14px/1.4 var(--system);padding:8px 0}
+details{margin:8px 0 0}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px 20px;padding:6px 0 16px;font-size:14px;font-variant-numeric:tabular-nums}
+.counts div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:2px 0}
+.counts span{color:var(--muted)}
+footer{display:flex;gap:12px;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;margin:52px auto 0;max-width:var(--measure)}
+@media(max-width:900px){main{padding:0 34px 56px}.opener{display:block;padding:32px 0;margin-bottom:36px}.opener figure{margin:25px auto 0;max-width:var(--measure)}.opening{max-width:var(--measure);margin:auto}h1{font-size:clamp(46px,8.3vw,60px)}.opening p{font-size:19px}.panel{padding:24px}.figtitle{font-size:20px}}
+@media(max-width:690px){main{padding:0 22px 48px}header{padding-top:21px}header a{font-size:18px}header time{font-size:13px}h2{margin:42px auto 19px}article>h2:not(:first-child){padding-top:27px}figure{margin:26px auto 32px}figcaption{font-size:13px}.panel{padding:19px 18px;margin-inline:-10px}.sub{font-size:14px}.figtitle{font-size:19px}.figtop div:first-child{flex-basis:100%}.framegrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;margin-top:18px}.pair{gap:7px}.chart{margin-top:15px}.chart svg.compact{display:block}.chart svg.normal{display:none}button{min-height:40px}h1{letter-spacing:-.04em}.opening p,p{font-size:17.5px;line-height:1.60}}
+@media(max-width:485px){.summits .pair{display:block}.summits img+img{margin-top:8px}.symposium .pair{display:flex;flex-direction:column;align-items:stretch}.symposium img+img{margin-top:8px}.plotter .pair{display:block}.plotter img+img{width:70%;margin:9px auto 0}.panel{padding:19px 14px}main{padding-inline:18px}}
+@media(max-width:366px){.figtitle{font-size:18px}button{padding:6px 11px}h1{font-size:42px}.opening p,p{font-size:17.5px}header time{font-size:12px}}
+@media print{@page{size:A4;margin:15mm 16mm}html{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}main{padding:0}header{padding:0 0 10px}.opener{display:block;margin:0 auto 22px;padding:18px 0 14px}.opener figure{width:77%;margin:15px auto 0}p,.opening p{font-size:11pt;line-height:1.45}h1{font-size:34pt;margin-bottom:12px}h2{font-size:23pt;margin:25px auto 10px}h3{font-size:17pt}h1,h2,h3{break-after:avoid}article>h2:not(:first-child){padding-top:12px}.actions,details,footer{display:none}figure{margin:18px auto}.panel{padding:18px}figcaption,.panel figcaption,.sub{font-size:9pt}a{color:inherit}.chart svg.normal{display:block}.chart svg.compact{display:none}.pair{gap:7px}.framegrid{grid-template-columns:repeat(4,1fr)}.framegrid b{font-size:10pt}.quake .chart[hidden]{display:block}.quake .chart{width:77%}.quake .chart:before{content:attr(data-label);font:600 12px var(--system)}}
+
+.sf,.workshop{max-width:var(--measure)}
+.annual{max-width:876px;margin:0 auto 52px;padding:0 18px 32px;border-bottom:1px solid var(--line)}
+.annual h2{max-width:none;margin:0 0 30px}
+.annual-key{display:flex;flex-wrap:wrap;gap:8px 23px;font-size:14px;color:var(--text);margin-bottom:27px}
+.annual-key span{display:inline-flex;align-items:center;gap:7px}
+.annual .research{--dot:#111827}
+.annual .keynote{--dot:#db6790}
+.annual .talk{--dot:#7c66c2}
+.annual .demo{--dot:#29966f}
+.annual-key span::before,.milestone::before{content:'';width:11px;height:11px;display:block;background:var(--dot);border-radius:50%;flex-shrink:0}
+.annual .research::before{border-radius:1px}
+.calendar{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);row-gap:14px;align-items:center}
+.calendar::before{position:absolute;content:'';top:18px;bottom:20px;left:calc(50% - 1px);width:2px;background:var(--line)}
+.month{display:contents}
+.month time,.month .work,.month .public{grid-row:var(--m)}
+.month time{position:relative;grid-column:2;justify-self:center;background:var(--paper);font-weight:650;font-size:14px;padding:3px 0;color:var(--ink)}
+.month.quiet time{font-weight:400;color:#6b7280}
+.month .work{grid-column:1;text-align:right}
+.month .public{grid-column:3}
+.annual-stats{grid-column:1;grid-row:1/10;align-self:start;display:grid;gap:25px;padding-top:17px;color:var(--muted);font-size:16px;line-height:1.32}
+.annual-stats b{display:block;font:700 clamp(46px,5.5vw,64px)/1 var(--display);letter-spacing:-.045em;color:var(--ink);margin-bottom:4px;font-variant-numeric:lining-nums}
+.milestone{display:block;position:relative;padding:2px 0 2px 23px;text-decoration:none;color:var(--ink);font-size:16px;line-height:1.23}
+.milestone+.milestone{margin-top:10px}
+.work .milestone{padding:2px 23px 2px 0}
+.milestone::before{position:absolute;left:0;top:7px}
+.work .milestone::before{right:0;left:auto}
+.milestone b{font-weight:630;letter-spacing:-.015em}
+.milestone span{display:block;font-size:14px;color:var(--muted);line-height:1.28;margin-top:2px}
+.milestone:hover b,.milestone:focus-visible b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.17em;color:var(--accent)}
+.annual-note{margin-top:24px;color:var(--muted);font-size:13px;line-height:1.52;max-width:98ch}
+@media screen and (max-width:740px){
+  .annual{padding:0 0 25px;margin:0 auto 34px;display:flex;flex-direction:column}
+  .annual h2{margin-bottom:22px}
+  .annual-key{font-size:13px;gap:7px 15px;margin:0 0 19px;display:grid;grid-template-columns:max-content auto}
+  .calendar{display:block}
+  .calendar::before{display:none}
+  .annual-stats{display:grid;grid-template-columns:1fr 1.08fr 1fr;gap:13px;font-size:13.5px;line-height:1.3;padding:15px 0 18px;margin:0 0 22px;border-block:1px solid var(--line)}
+  .annual-stats b{font-size:42px}
+  .month{display:grid;grid-template-columns:46px minmax(0,1fr);position:relative;padding-bottom:15px}
+  .month.quiet{display:none}
+  .month time{grid-area:1/1;justify-self:start;align-self:start;font-size:13px}
+  .month .public,.month .work{grid-column:2;grid-row:auto;text-align:left}
+  .month .work+.public{margin-top:10px}
+  .work .milestone{padding:2px 0 2px 23px}
+  .work .milestone::before{left:0;right:auto}
+  .month:last-child{padding-bottom:0}
+  .annual-note{margin-top:18px}
+}
+@media print{
+ .annual{break-before:page;break-after:page;break-inside:avoid;padding:0;border:none;margin:auto}
+ .annual h2{margin:0 0 12pt}.calendar{row-gap:7pt;grid-template-columns:1fr 46pt 1fr}.month time{font-size:9pt;background:white}
+ .milestone{font-size:10pt}.milestone span,.annual-key{font-size:9pt}.annual-note{font-size:8pt}
+ .annual-stats{font-size:11pt}.annual-stats b{font-size:33pt}.milestone+.milestone{margin-top:5pt}
+ .annual-key{margin-bottom:14pt}.annual-key span::before,.milestone::before{width:7pt;height:7pt}
+}
+.eventpic{max-width:775px}
+.symposium{max-width:820px}
+.symgrid{display:grid;align-items:center;grid-template-columns:.5625fr 1.7773fr;gap:12px}
+.symgrid img{width:100%;height:auto}
+@media(max-width:580px){.symgrid{display:block}.symgrid img:first-child{width:76%;margin:auto}.symgrid img+img{margin-top:10px}}
+.split{max-width:var(--measure);margin:30px auto 40px;display:grid;grid-template-columns:1.18fr 1fr;gap:32px;align-items:center}
+.split figure{margin:0}.split p:last-child{margin-bottom:0}
+.cmm video{background:white;aspect-ratio:2758/1030;object-fit:contain}
+@media(max-width:720px){.split{display:block}.split figure{margin:26px auto 0;max-width:420px}.symposium .pair{display:block}.symposium img+img{margin-top:10px}}
+@media print{.eventpic{max-width:400pt}.split{break-inside:avoid}}
+.closing-photos{display:grid;grid-template-columns:1.3333fr 1.8122fr;gap:16px;max-width:930px;margin:30px auto;break-inside:avoid}
+.closing-photos figure{margin:0;min-width:0}
+@media(max-width:700px){.closing-photos{display:block}.closing-photos figure{margin:22px auto}}
+
+/* Match the portfolio's wordmark, section rules and media treatment. */
+header a:hover,footer a:first-child:hover{color:var(--muted)}
+header a:focus-visible,footer a:focus-visible{border-radius:3px}
+footer a:first-child{font-weight:700;color:var(--ink);text-decoration:none}
+@media screen{
+ h2{position:relative}
+ h2::after{content:"";position:absolute;left:0;bottom:-12px;width:96px;height:4px;background:var(--mint)}
+ article>h2:nth-of-type(3n+1)::after{background:var(--pink)}
+ article>h2:nth-of-type(3n+2)::after{background:var(--lilac)}
+ .annual h2{margin-bottom:30px}
+ .annual-stats b{font-variant-numeric:tabular-nums}
+ .annual-key span{font-weight:500}
+ .milestone b{font-weight:650}
+ figure img,figure video{border-radius:10px}
+ .opener figure img{border-radius:12px}
+ header a,footer a,a{transition:color .15s}
+}
+@media screen and (max-width:690px){
+ h2{margin-bottom:28px}
+ header{padding:20px 0}
+ .annual-key{column-gap:12px}
+ .annual-stats{font-size:13px;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media screen and (max-width:365px){
+ .annual-stats{font-size:12px}
+ .annual-key{grid-template-columns:1fr 1fr;font-size:12px}
+}
+</style>
+<noscript><style>.actions{display:none}.quake .chart[hidden]{display:block}.quake .chart:before{content:attr(data-label)}.drops .sub:after{content:" The panels below show the 64 second forecast."}.eventpic{max-width:775px}
+.symgrid{display:grid;grid-template-columns:.625fr 1fr;gap:10px}.symgrid div{display:grid;gap:10px;align-content:space-between}
+.symgrid img{width:100%;height:100%;object-fit:cover}
+.symposium{max-width:775px}
+@media(max-width:520px){.symgrid{display:block}.symgrid img{height:auto}.symgrid div{margin-top:10px;gap:0}}
+.split{max-width:var(--measure);margin:30px auto 40px;display:grid;grid-template-columns:1.18fr 1fr;gap:32px;align-items:center}
+.split figure{margin:0}.split p:last-child{margin-bottom:0}
+.cmm video{background:white;aspect-ratio:2758/1030;object-fit:contain}
+@media(max-width:720px){.split{display:block}.split figure{margin:26px auto 0;max-width:420px}.symposium .pair{display:block}.symposium img+img{margin-top:10px}}
+@media print{.eventpic{max-width:400pt}.split{break-inside:avoid}}
+.closing-photos{display:grid;grid-template-columns:1.3333fr 1.8122fr;gap:16px;max-width:930px;margin:30px auto;break-inside:avoid}
+.closing-photos figure{margin:0;min-width:0}
+@media(max-width:700px){.closing-photos{display:block}.closing-photos figure{margin:22px auto}}
+</style></noscript>
+</head>
+<body>
+<main id="top">
+<header><a href="https://stefania11.github.io/">Stefania Druga</a><time datetime="2026-12-28">December 28, 2026</time></header>
+<div class="opener"><div class="opening"><h1>2026 in review</h1>
+<p>This year at <a href="https://sakana.ai/">Sakana AI</a> in Tokyo, I worked on AI for science, world models and robotics. Alongside that research, I continued my work in education. I served on Marble’s board, gave keynotes on AI and learning, and worked on Cognimates and MathMind, a math tutor that guides students with Socratic questions.</p>
+<p>We built <a href="https://pub.sakana.ai/autosim/">tools</a> that let scientists inspect and change the models an AI proposes. We studied how agents use the results of past experiments and how robots can learn from failed attempts.</p></div>
+<figure class="odense"><img alt="Speaking to educators in the auditorium at TekForstå in Odense." src="assets/odense.jpg" width="2000" height="1334"><figcaption>My keynote on Socratic AI at TekForstå in Odense, Denmark, in April. Photo by Jonas Normann.</figcaption></figure></div>
+<section class="annual" aria-labelledby="the-year"><h2 id="the-year">The year on one page</h2>
+<div class="annual-key"><span class="research">Research</span><span class="keynote">Keynote</span><span class="talk">Talk or panel</span><span class="demo">Demo or workshop</span></div>
+<div class="calendar"><div class="annual-stats"><div><b>5</b> papers with 12 coauthors</div><div><b>15</b> public sessions at 13 events</div><div><b>7</b> countries where I presented</div></div>
+<div class="month" style="--m:1"><time datetime="2026-01">Jan</time>
+<div class="public"><a class="milestone demo" href="https://tokyo.aitinkerers.org/p/ai-tinkerers-ginza-meetup-january-15-2026" title="Jan 15, 2026 · Coding demo, AI Tinkerers"><b>Tokyo</b> <span>Coding demo, AI Tinkerers</span></a></div>
+</div>
+<div class="month quiet" style="--m:2"><time datetime="2026-02">Feb</time>
+</div>
+<div class="month quiet" style="--m:3"><time datetime="2026-03">Mar</time>
+</div>
+<div class="month" style="--m:4"><time datetime="2026-04">Apr</time>
+<div class="public"><a class="milestone keynote" href="https://cctd.au.dk/currently/news/show/artikel/insights-from-the-tekforstaa-conference-2026-advancing-technology-comprehension-in-education" title="Apr 23, 2026 · Keynote, TekForstå"><b>Odense</b> <span>Keynote, TekForstå</span></a></div>
+</div>
+<div class="month" style="--m:5"><time datetime="2026-05">May</time>
+<div class="public"><a class="milestone talk" href="https://www.youtube.com/watch?v=_xQnSNlBP_w&amp;t=33984s" title="May 16, 2026 · Talk, AI Engineer"><b>Singapore</b> <span>Talk, AI Engineer</span></a></div>
+</div>
+<div class="month" style="--m:6"><time datetime="2026-06">Jun</time>
+<div class="public"><a class="milestone demo" href="https://tokyo.aitinkerers.org/p/ai-tinkerers-tokyo-shinagawa-june-18th-meetup-2" title="Jun 18, 2026 · Robot and plotter demo, AI Tinkerers"><b>Tokyo</b> <span>Robot and plotter demo, AI Tinkerers</span></a></div>
+</div>
+<div class="month" style="--m:7"><time datetime="2026-07">Jul</time>
+<div class="public"><a class="milestone talk" href="https://www.youtube.com/watch?v=R3-anFK1YM8" title="Jul 1, 2026 · Talk, AI Engineer World’s Fair"><b>San Francisco</b> <span>Talk, AI Engineer World’s Fair</span></a></div>
+</div>
+<div class="month quiet" style="--m:8"><time datetime="2026-08">Aug</time>
+</div>
+<div class="month" style="--m:9"><time datetime="2026-09">Sep</time>
+<div class="public"><a class="milestone talk" href="https://www.linkedin.com/posts/drugastefania_agenticai-edgeai-aimemory-share-7498620893540167680-7bC0" title="Sep 4, 2026 · Talk on agent memory, Tokyo AI"><b>Tokyo</b> <span>Talk on agent memory, Tokyo AI</span></a><a class="milestone talk" href="https://luma.com/qa0c59fy?locale=ja" title="Sep 9, 2026 · Talk, Nebius Builders &amp; Brews"><b>Tokyo</b> <span>Talk, Nebius Builders &amp; Brews</span></a><a class="milestone keynote" href="https://techsummit.nz/programme/" title="Sep 16, 2026 · Keynote, Canterbury Tech Summit"><b>Christchurch</b> <span>Keynote, Canterbury Tech Summit</span></a><a class="milestone demo" href="https://events.humanitix.com/ts-workshop-2026-build-an-ai-agent?source=tickets" title="Sep 17, 2026 · Workshop on public datasets"><b>Christchurch</b> <span>Workshop on public datasets</span></a></div>
+</div>
+<div class="month" style="--m:10"><time datetime="2026-10">Oct</time>
+<div class="work"><a class="milestone research" href="https://arxiv.org/abs/2610.07253" title="Oct, 2026 · Preprint on what a network remembers"><b>Neural fields</b> <span>Preprint on what a network remembers</span></a><a class="milestone research" href="https://arxiv.org/abs/2610.07907" title="Oct, 2026 · Preprint"><b>Continuous Memory Machines</b> <span>Preprint</span></a></div>
+<div class="public"><a class="milestone demo" href="https://tokyo.aitinkerers.org/p/ai-tinkerers-tokyo-october-5-meetup" title="Oct 5, 2026 · Drawing demo, AI Tinkerers"><b>Tokyo</b> <span>Drawing demo, AI Tinkerers</span></a><a class="milestone talk" href="https://www.youtube.com/watch?v=qaRYpgABU-8" title="Oct 26, 2026 · Joint talk, Sakana AI Symposium"><b>Tokyo</b> <span>Joint talk, Sakana AI Symposium</span></a></div>
+</div>
+<div class="month" style="--m:11"><time datetime="2026-11">Nov</time>
+<div class="work"><a class="milestone research" href="https://agentic-making.github.io/Workshop/" title="Nov, 2026 · Workshop accepted at CHI 2027"><b>Agentic Making</b> <span>Workshop accepted at CHI 2027</span></a></div>
+<div class="public"><a class="milestone keynote" href="https://deepdiveinto.kr/en/schedule-day2" title="Nov 11, 2026 · Keynote, panel and dialogue, DETO"><b>Seoul</b> <span>Keynote, panel and dialogue, DETO</span></a></div>
+</div>
+<div class="month" style="--m:12"><time datetime="2026-12">Dec</time>
+<div class="work"><a class="milestone research" href="https://arxiv.org/abs/2612.11280" title="Dec, 2026 · Paper and open source release"><b>AutoSim</b> <span>Paper and open source release</span></a><a class="milestone research" href="https://www.linkedin.com/posts/drugastefania_neurips2026-share-7535460552706371584-EOvm" title="Dec, 2026 · Four papers, two posters in Sydney"><b>NeurIPS workshops</b> <span>Four papers, two posters in Sydney</span></a><a class="milestone research" href="https://x.com/Stefania_druga/status/2133543647920701627" title="Dec, 2026 · Accepted at ICLR 2027"><b>Continuous Memory Machines</b> <span>Accepted at ICLR 2027</span></a></div>
+<div class="public"><a class="milestone talk" href="https://luma.com/bb5g5ht3" title="Dec 23, 2026 · Panel on teaching coding, Tokyo AI"><b>Tokyo</b> <span>Panel on teaching coding, Tokyo AI</span></a></div>
+</div>
+</div></section>
+<article>
+<h2 id="world-models-and-robotics">My work on world models and robotics at the RSI Lab</h2>
+<p>In June we launched Sakana AI’s <a href="https://sakana.ai/rsi-lab/">Recursive Self-Improvement (RSI) Lab</a>. For our October symposium, we prepared three experiments in robotics and AI for science.</p>
+<p>Sebastian Risi and I <a href="https://www.youtube.com/watch?v=qaRYpgABU-8">presented our work on world models and physical AI</a>. I also moderated a <a href="https://www.youtube.com/watch?v=oG8Fvcv2g3o">conversation with David Ha and Jürgen Schmidhuber</a> about how they began working together.</p>
+<figure class="symposium"><div class="symgrid"><img loading="lazy" alt="Showing how MorphoBot learned from a failed attempt at the Sakana AI Symposium." src="assets/tokyo-presenting.jpg"><img loading="lazy" alt="Moderating a discussion with David Ha and Jürgen Schmidhuber about their World Models paper." src="assets/tokyo-discussion.jpg"></div><figcaption>Presenting our experiments and moderating the discussion with David Ha and Jürgen Schmidhuber at the <a href="https://sakana.ai/symposium-2026/">Sakana AI Symposium</a> in Tokyo, October 26.</figcaption></figure>
+<p>With <a href="https://sakana.ai/symposium-2026/#early-experiments-stefania">AIRoA</a>, we used failed attempts to teach a simulated robot arm to open a drawer and put an object inside. For <a href="https://sakana.ai/symposium-2026/#early-experiments-stefania">MorphoBot, a robot that changes shape</a>, we tested a controller on the physical robot and used the results to improve its simulation. I also connected a microscope to Sakana’s <a href="https://sakana.ai/symposium-2026/#early-experiments-stefania">Agentic Scientist</a> so it could predict and test the best lighting for collecting data.</p>
+<h2 id="building-simulators-from-data">AutoSim, an open-source tool for scientists</h2>
+<p>I led the development of <a href="https://arxiv.org/abs/2612.11280">AutoSim</a>, a tool that takes data from an experiment and writes a simulation you can read, run and modify.</p>
+<p>Dennis G. Wilson and I interviewed 15 scientists in fields including astrophysics, climate science and biophysics. We asked how they use simulations in their research and how they check predictions against observations.</p>
+<figure class="autosim-film"><video aria-label="Shear flow in the original data and in AutoSim’s simulation, side by side." width="1920" height="1080" style="width:100%;height:auto;display:block" controls autoplay loop muted playsinline preload="auto" poster="assets/autosim-poster.jpg" src="assets/autosim.mp4"><a href="https://pub.sakana.ai/autosim/#fig-overview-video">Watch the AutoSim video</a></video><figcaption><a href="https://pub.sakana.ai/autosim/#fig-overview-video">Watch the 45-second AutoSim video</a>. The opening sequence shows how two layers of fluid curl into vortices. The data are on the left and AutoSim’s prediction is on the right.</figcaption></figure>
+<h3>From NeurIPS to three research labs</h3>
+<p>In December we launched AutoSim at NeurIPS in Sydney and <a href="https://github.com/SakanaAI/AutoSim">open-sourced it</a>. You can <a href="https://sakanaai.github.io/AutoSim/">try it in your browser</a> or <a href="https://github.com/SakanaAI/AutoSim#getting-started">run a simulation on your computer</a>.</p>
+<figure style="max-width:425px"><img loading="lazy" alt="Presenting our poster on chemical and biological simulations at the NeurIPS workshop in Sydney." src="assets/neurips-sydney.jpg"><figcaption>With our <a href="https://www.linkedin.com/posts/drugastefania_neurips2026-share-7535460552706371584-EOvm">AutoSim poster</a> in Sydney, December 11.</figcaption></figure>
+<p>We’re working with three labs to see what <a href="https://pub.sakana.ai/autosim/#exploring">AutoSim</a> can tell us. Can changes in winds and ocean temperatures in the tropical Pacific help us forecast El Niño (<a href="https://www.jamstec.go.jp/">JAMSTEC</a>)? Which visual cues guide ants as they search for food (<a href="https://cbi-toulouse.fr/">University of Toulouse</a>)? Can we predict how a robotic finger will move from the torque applied to each joint (<a href="https://sakana.ai/rsi-lab/">Sakana AI’s RSI Lab</a>)?</p>
+<h2 id="ai-engineer-singapore">Adapting AI for Japan at AI Engineer Singapore</h2>
+<p>In <a href="https://www.youtube.com/watch?v=_xQnSNlBP_w&amp;t=33984s">my Singapore talk</a>, I asked who gets to decide whether an AI model works well in Japan. Take a credit memo. A model can write fluent Japanese and still leave out the one detail a loan officer needs to make a decision. The people who read those memos every day should help design the test.</p>
+<figure class="eventpic"><img loading="lazy" alt="On stage in Singapore with a slide about local control over AI." src="assets/singapore.jpg"><figcaption>On stage at <a href="https://www.linkedin.com/posts/sakana-ai_last-week-at-ai-engineer-singapore-our-research-activity-7462329827740561409-KXrz">AI Engineer Singapore</a>, May 16. Photo by Sakana AI.</figcaption></figure>
+<h2 id="what-helped-research-agents-remember">My talk on agent memory at AI Engineer SF</h2>
+<p>At the <a href="https://www.youtube.com/watch?v=R3-anFK1YM8">AI Engineer World’s Fair in San Francisco</a>, I described how an AI agent can recover a clue from hundreds of steps earlier. In our tests, choosing which memories to retrieve mattered more than when the agent searched.</p>
+<figure class="eventpic"><img loading="lazy" alt="Presenting the memory experiments on stage at AI Engineer World’s Fair in San Francisco." src="assets/sf.jpg"><figcaption>Talking about agent memory in San Francisco, July 1.</figcaption></figure>
+<h2 id="memory-inside-the-model">Continuous Memory Machines</h2>
+<p>How does a model decide what to keep as it learns? I worked with Ciaran Regan, Kai Arulkumaran, Luke Darlow, Sebastian Risi and Llion Jones on <a href="https://arxiv.org/abs/2610.07907">Continuous Memory Machines</a>. We extended the Continuous Thought Machine so that the model updates its short-term and long-term memories together.</p>
+<figure class="cmm"><video style="width:100%;height:auto;display:block" aria-label="How short-term and long-term memory interact in a Continuous Memory Machine" controls autoplay loop muted playsinline preload="auto" poster="assets/cmm.png" src="assets/cmm.mp4"><a href="https://pub.sakana.ai/cmm/assets/videos/cmm.mp4">Watch the animation</a></video><figcaption><a href="https://pub.sakana.ai/cmm/#continuous-memory-machines">Watch Sakana AI’s animation</a> of how short-term memory (green) and long-term memory (pink) influence each other.</figcaption></figure>
+<p>We <a href="https://github.com/SakanaAI/continuous-memory-machines">open-sourced the code</a> and shared the work at the <a href="https://palm-neurips-2026.github.io/">PALM workshop at NeurIPS in Paris</a>. In December we learned that the paper was <a href="https://x.com/Stefania_druga/status/2133543647920701627">accepted at ICLR 2027</a>.</p>
+<h3 id="neural-fields-sydney">Neural fields at NeurIPS in Sydney</h3>
+<p>In Sydney, Australia, I presented my work with Prateik Sinha at the <a href="https://neurreps.org/">NeurReps workshop</a>. We studied how neural fields adapt as they learn new images.</p>
+<p>In <a href="https://arxiv.org/abs/2610.07253">one experiment</a>, we trained a network on two sequences in which waves traveled in opposite directions. The last frames were identical. The network’s weights still held clues to which way the wave had traveled.</p>
+<h2 id="teaching-with-ai">My keynote in Denmark on teaching with AI</h2>
+<p>In April I gave a <a href="https://konference.tekforstaa.dk/bidrag/nurturing-critical-thinking-with-socratic-ai/">keynote on Socratic AI</a> at TekForstå in Odense. I talked about how much a teacher can learn from a student’s mistake and how easily we lose that opportunity when an AI supplies the solution.</p>
+<figure class="eventpic" style="max-width:418px"><img loading="lazy" alt="In front of the audience in Odense." src="assets/odense-audience.jpg"><figcaption>TekForstå in Odense, April 23. Photo by Jonas Normann.</figcaption></figure>
+<p>Imagine a student who says an eighth is bigger than a sixth because eight is bigger than six. What would happen if we asked them to draw two identical cakes, cut one into eighths and the other into sixths, and compare the slices?</p>
+<p>That’s the kind of exchange I want to make possible with MathMind. I wrote about the teacher who inspired me in <a href="https://stefaniadruga.substack.com/p/what-my-math-teacher-taught-me-about">What My Math Teacher Taught Me About Doing Math with AI</a>.</p>
+<h2 id="christchurch">My keynote in Christchurch</h2>
+<p>At the <a href="https://techsummit.nz/programme/">Canterbury Tech Summit</a> in New Zealand, I gave a keynote called <a href="https://www.linkedin.com/pulse/we-all-scientists-now-stefania-druga-fs9fc/">We Are All Scientists Now</a>. AI makes it easier for anyone to explore a dataset. How do we know when the evidence supports the story we’re telling?</p>
+<figure class="eventpic"><img alt="Speaking under the opening slide, We Are All Scientists Now, with the audience at the Canterbury Tech Summit." loading="lazy" width="2940" height="2100" src="assets/christchurch-keynote.svg"><figcaption>Opening my keynote at the Canterbury Tech Summit, September 16.</figcaption></figure>
+<p>The next morning, we put that question to the test in a <a href="https://events.humanitix.com/ts-workshop-2026-build-an-ai-agent?source=tickets">workshop</a>. Each group chose a question, challenged the AI’s answer and checked it against the public data.</p>
+<figure class="eventpic"><img loading="lazy" alt="Our workshop group in Christchurch after investigating public datasets together." src="assets/workshop.jpg"><figcaption>With our workshop group in Christchurch, New Zealand, September 17.</figcaption></figure>
+<h2 id="seoul">My keynote in Seoul</h2>
+<p>In November I gave my third keynote of the year, <a href="https://learning-to-discover-deto.netlify.app/">Learning to Discover</a>, at <a href="https://deepdiveinto.kr/en/schedule-day2">DETO in Seoul</a>. When an AI system improves its own work, who judges the result? What got worse along the way, and what did the improvement cost?</p>
+<figure class="eventpic"><img loading="lazy" alt="Giving my Learning to Discover keynote on stage at DETO in Seoul." src="assets/seoul.jpg"><figcaption>On stage at <a href="https://www.linkedin.com/posts/drugastefania_deepdive2026-deepdive2026-agenticai-ugcPost-7527179003917410304-rKNm">DETO</a> in Seoul, November 11.</figcaption></figure>
+<p>I also joined Lee So-young, Korea’s Minister of SMEs and Startups, for a <a href="https://www.youtube.com/watch?v=qFZPCwiOYHs">conversation about building AI companies</a>. We discussed how to make room for failure.</p>
+<figure class="eventpic"><img loading="lazy" alt="On stage with Minister Lee So-young and the other speakers in Seoul." src="assets/seoul-dialogue.png"><figcaption>With Minister Lee So-young (third from left). <a href="https://en.sedaily.com/business/2026/11/11/korea-aims-to-build-20-ai-unicorns-and-one-decacorn-by-2030">Ryu Seok, Seoul Economic Daily</a>.</figcaption></figure>
+<h2 id="children-families-and-ai-policy">Children, families and AI policy</h2>
+<p>I updated our Cognimates demos to show how children can correct a model. In <a href="https://cognimatescopilot.netlify.app/">Cognimates Copilot</a>, they can ask for a hint while they code. I also served on the board of <a href="https://www.linkedin.com/posts/drugastefania_proud-advisor-and-backer-share-7539911701786411009-1hY-">Marble</a>, a team building AI tools for families.</p>
+<figure class="eventpic"><a href="https://cognimatescopilot.netlify.app/"><img alt="A learner asks how to make a kitten meow. Copilot suggests a sound block next to the code and the kitten." src="assets/cognimates-copilot.png"></a><figcaption>Making a kitten meow in <a href="https://cognimatescopilot.netlify.app/">Cognimates Copilot</a>. From <a href="https://faculty.washington.edu/ajko/papers/Druga2025ScratchCopilot.pdf#page=1">my 2025 paper with Amy J. Ko</a>.</figcaption></figure>
+<p>For the NeurIPS workshop on child safety in AI, Amanda Baughan, Alexis Hiniker and I wrote <a href="https://stefania11.github.io/pdf/TRACE_2026.pdf">TRACE</a>. We want young people involved in deciding how to tell whether restrictions on social media and generative AI are working.</p>
+<p>In <a href="https://www.esafety.gov.au/sites/default/files/2026-08/Early-days-Early-Insights-SMMA-Evaluation-Understanding-experiences-of-social-media-age-restrictions-August2026.pdf?v=1791965667828#page=12">Australia’s survey of 803 children aged 10 to 15</a>, fewer children reported using a restricted platform with their own account. The drop was much smaller when researchers asked about <strong>any use</strong>. Counting accounts alone would have missed much of what children were doing.</p>
+<figure class="eventpic"><img loading="lazy" alt="Five TRACE questions about the rule, who it reached, how children adapted, outcomes and who has a say." src="assets/trace-framework.png"><figcaption>From my essay <a href="https://stefaniadruga.substack.com/p/how-will-we-know-if-a-social-media">How Will We Know If a Social Media Ban for Youth Works?</a></figcaption></figure>
+<p>I ended the year in Tokyo with Simon Guest (founder of Codetto) and Mike Omoto (VP of Engineering at Third Intelligence), discussing <a href="https://luma.com/bb5g5ht3">what we should teach when AI can code</a>.</p>
+<h2 id="building-and-sharing-tools-in-tokyo">Building a community of AI thinkers in Tokyo</h2>
+<p>I co-organize <a href="https://tokyo.aitinkerers.org/organizers">AI Tinkerers Tokyo</a> with Drew Robbins, Jamie Ogundiran, Mike Lanzetta and Ryunosuke Tanaka. This year <a href="https://tokyo.aitinkerers.org/wrapped/2026">we hosted 43 speakers at eight events</a>. I shared my <a href="https://tokyo.aitinkerers.org/p/ai-tinkerers-ginza-meetup-january-15-2026">coding workflow</a> in January and <a href="https://tokyo.aitinkerers.org/p/ai-tinkerers-tokyo-shinagawa-june-18th-meetup-2">connected Fugu to a Reachy Mini robot and a pen plotter</a> in June.</p>
+<p>In October I brought <a href="https://github.com/stefania11/AxiDraw">Astra Draw</a>, a little application I built that turns a webcam photo into a drawing. The model proposes the pen strokes. The software checks that they fit on the page and lets you preview the path before sending it to the plotter. I learned how easily a drawing that looked right on screen could go wrong on paper. I had to check how high the pen lifted and where I’d taped the paper to the bed.</p>
+<figure class="plotter"><div class="pair" style="grid-template-columns:1.33333fr 0.75314fr"><img alt="Holding up a pen portrait next to the plotter at AI Tinkerers Tokyo." src="assets/tinkerers.jpg" width="1500" height="1125"><img alt="An earlier portrait in black ink, still on the drawing bed of my AxiDraw." src="assets/plotter.jpg" width="900" height="1195"></div><figcaption><a href="https://tokyo.aitinkerers.org/p/ai-tinkerers-tokyo-october-5-meetup">Drawing portraits at AI Tinkerers Tokyo</a> on October 5 and an earlier test drawing on my AxiDraw.</figcaption></figure>
+<p>Luke Darlow, Llion Jones and I also put together <a href="https://pub.sakana.ai/Unofficial_Guide/">a guide to applying for research positions</a>. We wrote about how to explain the choices you made in a project and what you learned when something didn’t work.</p>
+<h2 id="what-id-like-to-work-on-in-2027">Where AI for science can take us in 2027</h2>
+<p>I think 2027 will be the year of AI for science.</p>
+<p>At our <a href="https://sakana.ai/symposium-2026/#early-experiments-stefania">Sakana RSI symposium in Tokyo</a>, I showed a simulated robot arm learning to open a drawer. Now imagine that drawer in your own kitchen. A robot could learn where you keep your utensils and how to set the table. How would it learn which parts of making dinner you’d like help with and which you enjoy doing yourself?</p>
+<p>That’s where social robotics gets interesting to me. I want to design robots with our elders and the people who care for them. In healthcare, a physical therapist and a patient could teach a robot when to offer support during an exercise and when to let the patient take the next step on their own.</p>
+<div class="closing-photos"><figure><a href="https://tokyo.aitinkerers.org/meetup/mu_LUf6GjxEwQ8/gallery"><img loading="lazy" alt="Our Tokyo meetup group gathered around Reachy Mini." src="assets/reachy-tokyo.jpg"></a><figcaption>Reachy Mini at <a href="https://tokyo.aitinkerers.org/meetup/mu_LUf6GjxEwQ8/gallery">AI Tinkerers Tokyo</a> in June.</figcaption></figure><figure><a href="https://stefaniadruga.substack.com/p/what-my-math-teacher-taught-me-about"><img loading="lazy" alt="MathMind examines a handwritten solution in which a student divides 2x and 4 by two but leaves the 3 unchanged." src="assets/mathmind-example.png"></a><figcaption><a href="https://stefaniadruga.substack.com/p/what-my-math-teacher-taught-me-about">MathMind</a> asks a learner to check which terms they divided by two.</figcaption></figure></div>
+<p>In industry, world models could let factory workers redesign an assembly line and try it out before anyone moves a machine. In space, a rover could rehearse a tricky descent while it waits for a signal from Earth. In each case, the robot’s experience in the real world should teach us where the simulation was wrong.</p>
+<p>At Sakana AI, we’ve released much of our <a href="https://github.com/SakanaAI">research code</a> and many of our <a href="https://huggingface.co/SakanaAI">models</a> as open source. The models we develop at the RSI Lab will be open source too. I co-organize <a href="https://tokyo.aitinkerers.org/">AI Tinkerers Tokyo</a> because investing in open source also means giving people a place to try each other’s tools and share what they learn.</p>
+<p>I’ll also be co-organizing <a href="https://agentic-making.github.io/Workshop/">Agentic Making at CHI 2027</a> with Liang He and colleagues. If you’re building tools that let people work with AI to make physical things, I’d love to see what you’re working on.</p>
+<p>Thank you to my coauthors, the teams at Sakana AI and AI Tinkerers Tokyo, the scientists who walked me through their research, the teachers who shared their questions and everyone who brought something to demo in Tokyo.</p>
+</article>
+<footer><a href="https://stefania11.github.io/">Stefania Druga</a><a href="#top">Back to top ↑</a></footer>
+</main>
+<script>
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+  document.querySelectorAll('video[autoplay]').forEach(movie => {
+    let inView = false;
+    let manuallyPaused = false;
+    let pausePending = false;
+    const updatePlayback = () => {
+      if (inView && !document.hidden) {
+        if (!manuallyPaused && movie.paused) movie.play().catch(() => {});
+      } else if (!movie.paused) {
+        pausePending = true;
+        movie.pause();
+      }
+    };
+    movie.addEventListener('pause', () => {
+      if (!pausePending && inView && !document.hidden) manuallyPaused = true;
+      pausePending = false;
+    });
+    movie.addEventListener('play', () => {
+      manuallyPaused = false;
+      if (!inView || document.hidden) updatePlayback();
+    });
+    const visibility = new IntersectionObserver(entries => {
+      const entry = entries[entries.length - 1];
+      inView = entry.isIntersecting && entry.intersectionRatio >= 0.25;
+      updatePlayback();
+    }, {threshold: [0, 0.25]});
+    visibility.observe(movie);
+    document.addEventListener('visibilitychange', updatePlayback);
+  });
+})();
+</script>
+</body>
+</html>
