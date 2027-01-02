@@ -16,8 +16,9 @@
     "code": "https://github.com/SakanaAI/AutoSim",
     "image": "/assets/autosim-logo.png",
     "poster": "/assets/autosim-poster.webp",
+    "animation": "/assets/autosim-comparisons.webp",
+    "animationLabel": "Observed data and AutoSim simulations shown side by side.",
     "video": "/assets/autosim-overview.mp4",
-    "videoLabel": "AutoSim compares observed and simulated patterns, then shows how the equations map to code.",
     "gradient": "from-[#E0D6FF] via-[#C1F0DB] to-[#FFD6E0]"
   }
 }

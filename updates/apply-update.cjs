@@ -8,9 +8,12 @@ const traverse = dependencyRequire('@babel/traverse').default;
 const root = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const content = JSON.parse(fs.readFileSync(path.join(root, 'updates/october-2026.json')));
 const { paper, project } = JSON.parse(fs.readFileSync(path.join(root, 'updates/autosim.json')));
-const papers2026 = [paper, ...content.papers];
-const homepagePapers = papers2026.slice(0, 3);
-for (const asset of [project.image, project.poster, project.video]) fs.accessSync(path.join(root, asset));
+const cmm = JSON.parse(fs.readFileSync(path.join(root, 'updates/cmm-iclr-2027.json')));
+const agenticMaking = JSON.parse(fs.readFileSync(path.join(root, 'updates/agentic-making-chi-2027.json')));
+const publications = [cmm, agenticMaking, paper, ...content.papers];
+const homepagePapers = [paper, cmm, content.papers.find(p => p.id === '2026-neural-fields')];
+if (homepagePapers.some(p => !p)) throw Error('Missing featured paper');
+for (const asset of [project.image, project.poster, project.animation, project.video]) fs.accessSync(path.join(root, asset));
 const htmlPath = path.join(root, 'index.html');
 const html = require('child_process').execFileSync('git', ['show', '6ee42faebfdba7d38e4dcc712a82ebe6babc6135:index.html'], {cwd:root,encoding:'utf8'});
 const bundleName = html.match(/src="\/assets\/(index-[^"]+\.js)"/)[1];
@@ -26,30 +29,71 @@ function add(name, start, end, text) {
 function field(node, name) { return node.properties.find(p => (p.key.name || p.key.value) === name).value; }
 traverse(ast, {
   FunctionDeclaration(p) {
+    if (p.node.id.name === 'IE') {
+      // The hero's down arrow follows the first section below it.
+      p.traverse({CallExpression(call) {
+        const target = call.node.arguments[0];
+        if (call.node.callee.name === 'Wc' && target?.value === 'talks') {
+          add('hero-arrow', target.start, target.end, '"recent-publications"');
+        }
+      }});
+    }
     if (p.node.id.name === 'zE') {
       const array = p.node.body.body[0].declarations[0].init;
       if (field(array.elements[0], 'title').value !== 'Real-time Experiments with an AI Co-Scientist') throw Error('Unexpected talk');
       add('talk', array.elements[0].start, array.elements[0].end, JSON.stringify(content.featuredTalk));
+      p.traverse({ObjectProperty(prop) {
+        if (prop.node.key.name === 'id' && prop.node.value.value === 'talks') {
+          add('duplicate-talks-id', prop.node.start, prop.node.end+1, '');
+        }
+      }});
     }
     if (p.node.id.name === 'GE') {
       p.traverse({VariableDeclarator(v) {
         if (v.node.id.name === 's') {
-          const tags = Object.fromEntries(papers2026.map(p => [p.id,p.tags]));
+          const tags = Object.fromEntries(publications.map(p => [p.id,p.tags]));
           add('tags', v.node.init.start+1, v.node.init.start+1, JSON.stringify(tags).slice(1,-1)+',');
         }
         if (v.node.id.name === 'l') {
           const year = v.node.init.elements[0];
           if (field(year,'year').value !== '2026') throw Error('Unexpected year');
-          const items = field(field(year,'categories').elements[0],'items');
-          const papers = papers2026.map(({tags,...paper}) => paper);
-          add('papers', items.start, items.end, JSON.stringify(papers));
+          const years = [...new Set(publications.map(p => p.year))].sort().reverse();
+          const groups = years.map(year => {
+            const items = publications.filter(p => p.year === year).map(({tags, ...item}) => item);
+            return {year, categories:[{title:'', items}]};
+          });
+          add('papers', year.start, year.end, JSON.stringify(groups).slice(1,-1));
+        }
+      }, StringLiteral(label) {
+        if (label.node.value === 'min-w-0 truncate') {
+          // Keep the workshop and conference names readable in narrow venue columns.
+          add('venue-wrap', label.node.start, label.node.end, '"min-w-0",style:{textWrap:"balance",overflowWrap:"anywhere"}');
+        }
+      }, CallExpression(call) {
+        const [tag, props] = call.node.arguments;
+        if (tag?.property?.name !== 'a') return;
+        const label = field(props, 'children').elements?.[0];
+        if (label?.value === 'Read Paper') {
+          const primaryLink = source.slice(call.node.start, label.start)
+            + 'y.linkType==="workshop" ? "View Workshop" : "Read Paper"'
+            + source.slice(label.end, call.node.end);
+          add('conference-link', call.node.start, call.node.end, `d.jsxs("div", {
+            className:"flex flex-wrap items-center gap-4", children:[
+              ${primaryLink},
+              y.openReview && d.jsxs(B.a, {href:y.openReview, target:"_blank", rel:"noopener noreferrer",
+                className:"inline-flex items-center text-blue-600 hover:text-blue-800 font-medium",
+                whileHover:{x:5}, children:["OpenReview",d.jsx(Wr,{className:"ml-2 h-4 w-4"})]})
+            ]})`);
         }
       }});
     }
     if (p.node.id.name === 'OE') {
       const projects = p.node.body.body[0].declarations[0].init;
-      if (field(projects.elements[0], 'title').value !== 'Self-Improving Research Agents') throw Error('Unexpected projects');
-      add('project', projects.start+1, projects.start+1, JSON.stringify({...project, paper: paper.link}) + ',');
+      const [agents, home] = projects.elements;
+      if (projects.elements.length !== 2 || field(agents,'title').value !== 'Self-Improving Research Agents'
+          || field(home,'title').value !== 'Google Home Gemini Extension') throw Error('Unexpected projects');
+      add('projects', projects.start+1, projects.end-1,
+        JSON.stringify({...project, paper:paper.link}) + ',' + source.slice(agents.start, agents.end));
       // The published project renderer maps each project to "r". Keep its image
       // and button markup intact for projects without a demo or extra links.
       p.traverse({ConditionalExpression(order) {
@@ -67,11 +111,7 @@ traverse(ast, {
         }
         if (tag?.value === 'img' && field(props, 'src').object.name === 'r') {
           const frame = call.findParent(parent => parent.isCallExpression()).node;
-          add('project-demo', frame.start, frame.start, `r.video ? d.jsx("video", {
-            src:r.video, poster:r.poster, autoPlay:true, muted:true, loop:true,
-            playsInline:true, controls:true, "aria-label":r.videoLabel,
-            className:"relative block w-full aspect-video rounded-lg bg-white"
-          }) : `);
+          add('project-demo', frame.start, frame.start, 'r.animation ? d.jsx(AutoSimPreview,{project:r}) : ');
         }
         if (tag?.property?.name === 'a' && field(props, 'children').value === 'Visit Project') {
           const button = source.slice(call.node.start, call.node.end);
@@ -92,8 +132,8 @@ traverse(ast, {
         VariableDeclarator(v) {
           if (v.node.id.name === 'o') {
             add('navigation',v.node.init.start,v.node.init.end,JSON.stringify([
-              {id:'talks',label:'Talks'},
-              {id:'projects',label:'Projects'}
+              {id:'projects',label:'Projects'},
+              {id:'talks',label:'Talks'}
             ]));
           }
         },
@@ -117,13 +157,38 @@ traverse(ast, {
           add('section-link',call.node.start,call.node.end,
             'location.hash ? document.getElementById(location.hash.slice(1))?.scrollIntoView() : window.scrollTo(0,0)');
         }
-        if (call.node.arguments[0]?.value === 'section') {
-          const id=field(call.node.arguments[1],'id');
-          if(id.value==='news') add('home-papers',call.node.start,call.node.end,'d.jsx(SD2026Updates,{})');
-          if(id.value==='projects') add('project-anchor',id.end,id.end,',style:{scrollMarginTop:48}');
+        if (call.node.arguments[0]?.value === 'main') {
+          const sections = field(call.node.arguments[1], 'children').elements.slice(1,4);
+          const id = section => field(section.arguments[1], 'id');
+          if (sections.map(s => id(s).value).join(',') !== 'talks,news,projects') throw Error('Unexpected home sections');
+          const [talks, , projects] = sections;
+          const withOffset = section => {
+            const at = id(section).end;
+            return source.slice(section.start, at) + ',style:{scrollMarginTop:48}' + source.slice(at, section.end);
+          };
+          add('home-order', talks.start, projects.end,
+            ['d.jsx(SD2026Updates,{})', withOffset(projects), withOffset(talks)].join(','));
         }
       }});
       const component = `
+function AutoSimPreview({project}) {
+  const [playing, setPlaying] = x.useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const control = playing ? "Pause AutoSim animation" : "Play AutoSim animation";
+  return d.jsxs("div", {className:"relative",children:[
+    d.jsx("a", {
+      href:project.video, target:"_blank", rel:"noopener noreferrer",
+      title:"Watch the full AutoSim demo", "aria-label":"Watch the full AutoSim demo",
+      className:"block rounded-lg bg-white", style:{backgroundImage:"url("+project.poster+")",backgroundSize:"cover"},
+      children:d.jsx("img", {src:playing ? project.animation : project.poster, alt:project.animationLabel,
+        width:800, height:450, className:"block w-full rounded-lg"})
+    }),
+    d.jsx("button", {type:"button", title:control, "aria-label":control, onClick:()=>setPlaying(!playing),
+      className:"absolute right-2 inline-flex h-8 w-8 items-center justify-center rounded-full border bg-white text-gray-700 hover:bg-gray-100",
+      style:{bottom:8}, children:d.jsx("svg", {width:16, height:16, viewBox:"0 0 24 24", fill:"currentColor", "aria-hidden":true,
+        children:d.jsx("path", {d:playing ? "M5 4h5v16H5zM14 4h5v16h-5z" : "M6 3v18l15-9z"})})
+    })
+  ]});
+}
 function SD2026Updates() {
   const papers = ${JSON.stringify(homepagePapers)};
   const logo = ${JSON.stringify(project.image)};
@@ -142,6 +207,7 @@ function SD2026Updates() {
               d.jsx("p", {className:"text-gray-700 mb-4",children:paper.authors}),
               d.jsxs("div", {className:"mt-auto flex flex-wrap gap-4",children:[
                 link(paper.link,paper.link.startsWith("/pdf/") ? "Read Paper (PDF)" : "Read Paper on arXiv"),
+                paper.openReview && link(paper.openReview,"OpenReview"),
                 featured && d.jsx("a",{href:"#projects",className:"text-blue-600 hover:text-blue-800 font-medium",children:"View AutoSim"})
               ]})
             ]}),
@@ -158,7 +224,7 @@ function SD2026Updates() {
     }
   }
 });
-if (found.size !== 17) throw Error('Missing targets '+ [...found]);
+if (found.size !== 20) throw Error('Missing targets '+ [...found]);
 let output=source;
 for (const e of edits.sort((a,b)=>b.start-a.start)) output=output.slice(0,e.start)+e.text+output.slice(e.end);
 parser.parse(output,{sourceType:'module'});
